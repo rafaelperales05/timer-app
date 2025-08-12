@@ -38,18 +38,17 @@ const Controls = ({
         </span>
       </button>
       
-      {isRunning && (
-        <button
-          className="control-btn secondary stop"
-          onClick={onStop}
-          aria-label="Stop Timer"
-        >
-          <span className="btn-icon">
-            <FaStop />
-          </span>
-          <span className="btn-text">Stop</span>
-        </button>
-      )}
+      <button
+        className="control-btn secondary stop"
+        onClick={onStop}
+        disabled={!isRunning}
+        aria-label="Stop Timer"
+      >
+        <span className="btn-icon">
+          <FaStop />
+        </span>
+        <span className="btn-text">Stop</span>
+      </button>
       
       <button
         className="control-btn secondary reset"

@@ -77,6 +77,16 @@ const Timer = () => {
     if (audioRef.current) {
       audioRef.current.play().catch(err => console.log('Audio play failed:', err));
     }
+    
+    // Show notification if permission is granted
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification('Timer Complete!', {
+        body: 'Your timer has finished!',
+        icon: '/logo192.png',
+        tag: 'timer-complete',
+        requireInteraction: true
+      });
+    }
   };
 
   const formatTime = (seconds) => {
@@ -144,12 +154,7 @@ const Timer = () => {
   return (
     <div className={`timer-container ${isCompleted ? 'completed' : ''} ${isWarning ? 'warning' : ''} ${isCritical ? 'critical' : ''}`}>
       <div className="timer-header">
-        <h1 className="app-title">🐱 Cute Timer 🌸</h1>
-        <div className="decorative-elements">
-          <span className="decoration">🍃</span>
-          <span className="decoration">🌺</span>
-          <span className="decoration">🍵</span>
-        </div>
+        <h1 className="app-title">Timer</h1>
       </div>
 
       <div className="timer-display">
@@ -174,7 +179,7 @@ const Timer = () => {
           </svg>
           <div className="time-text">
             <span className="time-display">{formatTime(timeLeft)}</span>
-            {isCompleted && <div className="completion-message">🎉 Time's up! 🎉</div>}
+            {isCompleted && <div className="completion-message">Time's up!</div>}
             {isPaused && <div className="status-message">⏸️ Paused</div>}
           </div>
         </div>
@@ -217,11 +222,6 @@ const Timer = () => {
         <source src="/sounds/completion.wav" type="audio/wav" />
       </audio>
 
-      <div className="footer-decorations">
-        <span className="cat-decoration">🐾</span>
-        <span className="flower-decoration">🌸</span>
-        <span className="matcha-decoration">🍃</span>
-      </div>
     </div>
   );
 };

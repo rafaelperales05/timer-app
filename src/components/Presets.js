@@ -3,6 +3,7 @@ import './Presets.css';
 
 const Presets = ({ onPresetSelect, disabled }) => {
   const presets = [
+    { label: '2 min', minutes: 2, emoji: '💊' },
     { label: '5 min', minutes: 5, emoji: '🍵' },
     { label: '10 min', minutes: 10, emoji: '☕' },
     { label: '15 min', minutes: 15, emoji: '🌸' },
