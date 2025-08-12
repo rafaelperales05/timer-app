@@ -4,6 +4,14 @@
   text-align: center;
 }
 
+.presets-section {
+  margin-bottom: 25px;
+}
+
+.presets-section:last-child {
+  margin-bottom: 0;
+}
+
 .presets-title {
   font-size: 1.2rem;
   font-weight: 600;
@@ -20,6 +28,51 @@
   flex-wrap: wrap;
 }
 
+/* Custom Presets Header */
+.custom-presets-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 15px;
+}
+
+.add-preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #87A96B 0%, #9BC53D 100%);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 36px;
+  box-shadow: 0 2px 8px rgba(135, 169, 107, 0.3);
+}
+
+.add-preset-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #9BC53D 0%, #87A96B 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(135, 169, 107, 0.4);
+}
+
+.add-preset-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Preset Items */
+.preset-item {
+  position: relative;
+  display: inline-block;
+}
+
 .preset-btn {
   display: flex;
   flex-direction: column;
@@ -29,6 +82,7 @@
   padding: 12px 16px;
   min-width: 70px;
   min-height: 70px;
+  max-width: 120px;
   border: 2px solid rgba(135, 169, 107, 0.2);
   border-radius: 20px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(245, 245, 220, 0.8) 100%);
@@ -81,12 +135,15 @@
 }
 
 .preset-label {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #87A96B;
   text-align: center;
   position: relative;
   z-index: 1;
+  line-height: 1.1;
+  word-wrap: break-word;
+  hyphens: auto;
 }
 
 .preset-btn:disabled {
@@ -99,6 +156,68 @@
   animation: none;
 }
 
+/* Preset Action Buttons */
+.preset-actions {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+}
+
+.preset-item:hover .preset-actions {
+  opacity: 1;
+}
+
+.preset-action-btn {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(135, 169, 107, 0.3);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.7rem;
+  color: #666;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.preset-action-btn:hover {
+  transform: scale(1.1);
+}
+
+.preset-action-btn.edit {
+  color: #87A96B;
+}
+
+.preset-action-btn.edit:hover {
+  background: rgba(135, 169, 107, 0.1);
+  border-color: #87A96B;
+}
+
+.preset-action-btn.delete {
+  color: #FF6B6B;
+}
+
+.preset-action-btn.delete:hover {
+  background: rgba(255, 107, 107, 0.1);
+  border-color: #FF6B6B;
+}
+
+/* Empty State */
+.empty-custom-presets {
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
 /* Add stagger animation delay to each preset button */
 .preset-btn:nth-child(1) .preset-emoji { animation-delay: 0s; }
 .preset-btn:nth-child(2) .preset-emoji { animation-delay: -0.4s; }
@@ -109,9 +228,23 @@
 
 /* Responsive design */
 @media (max-width: 768px) {
+  .presets-section {
+    margin-bottom: 20px;
+  }
+  
   .presets-title {
     font-size: 1.1rem;
     margin-bottom: 12px;
+  }
+  
+  .custom-presets-header {
+    gap: 10px;
+  }
+  
+  .add-preset-btn {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    min-height: 32px;
   }
   
   .preset-buttons {
@@ -121,6 +254,7 @@
   .preset-btn {
     min-width: 65px;
     min-height: 65px;
+    max-width: 110px;
     padding: 10px 12px;
   }
   
@@ -129,7 +263,13 @@
   }
   
   .preset-label {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
+  }
+  
+  .preset-action-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 0.65rem;
   }
 }
 
@@ -138,9 +278,25 @@
     margin: 20px 0;
   }
   
+  .presets-section {
+    margin-bottom: 18px;
+  }
+  
   .presets-title {
     font-size: 1rem;
     margin-bottom: 10px;
+  }
+  
+  .custom-presets-header {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+  
+  .add-preset-btn {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+    min-height: 30px;
   }
   
   .preset-buttons {
@@ -150,6 +306,7 @@
   .preset-btn {
     min-width: 60px;
     min-height: 60px;
+    max-width: 100px;
     padding: 8px 10px;
     border-radius: 15px;
   }
@@ -159,7 +316,18 @@
   }
   
   .preset-label {
-    font-size: 0.7rem;
+    font-size: 0.65rem;
+  }
+  
+  .preset-action-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 0.6rem;
+  }
+  
+  .empty-custom-presets {
+    padding: 15px;
+    font-size: 0.8rem;
   }
 }
 
@@ -171,6 +339,7 @@
   .preset-btn {
     min-width: 55px;
     min-height: 55px;
+    max-width: 90px;
     padding: 6px 8px;
   }
   
@@ -179,6 +348,6 @@
   }
   
   .preset-label {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
   }
 }

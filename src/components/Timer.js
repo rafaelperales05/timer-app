@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import TimeInput from './TimeInput';
 import Controls from './Controls';
 import Presets from './Presets';
+import PresetModal from './PresetModal';
 import './Timer.css';
 
 const Timer = () => {
@@ -11,6 +12,9 @@ const Timer = () => {
   const [isRunning, setIsRunning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
+  const [customPresets, setCustomPresets] = useState([]);
+  const [showPresetModal, setShowPresetModal] = useState(false);
+  const [editingPreset, setEditingPreset] = useState(null);
   const intervalRef = useRef(null);
   const audioRef = useRef(null);
 
@@ -24,12 +28,28 @@ const Timer = () => {
     } else {
       setTimeLeft(300); // Default 5 minutes
     }
+
+    // Load custom presets
+    const savedPresets = localStorage.getItem('customTimerPresets');
+    if (savedPresets) {
+      try {
+        const parsed = JSON.parse(savedPresets);
+        setCustomPresets(parsed);
+      } catch (err) {
+        console.error('Failed to load custom presets:', err);
+      }
+    }
   }, []);
 
   // Save settings to localStorage whenever time changes
   useEffect(() => {
     localStorage.setItem('timerSettings', JSON.stringify(time));
   }, [time]);
+
+  // Save custom presets to localStorage whenever they change
+  useEffect(() => {
+    localStorage.setItem('customTimerPresets', JSON.stringify(customPresets));
+  }, [customPresets]);
 
   // Timer countdown logic
   useEffect(() => {
@@ -148,6 +168,47 @@ const Timer = () => {
     setTimeLeft(time.hours * 3600 + time.minutes * 60 + time.seconds);
   };
 
+  // Custom preset management functions
+  const handleAddCustomPreset = (presetData) => {
+    const newPreset = {
+      id: `custom_${Date.now()}`,
+      label: presetData.label,
+      hours: presetData.hours,
+      minutes: presetData.minutes,
+      seconds: presetData.seconds,
+      emoji: presetData.emoji,
+      isCustom: true
+    };
+    setCustomPresets(prev => [...prev, newPreset]);
+    setShowPresetModal(false);
+  };
+
+  const handleEditCustomPreset = (presetData) => {
+    setCustomPresets(prev => 
+      prev.map(preset => 
+        preset.id === editingPreset.id 
+          ? { ...preset, ...presetData }
+          : preset
+      )
+    );
+    setEditingPreset(null);
+    setShowPresetModal(false);
+  };
+
+  const handleDeleteCustomPreset = (presetId) => {
+    setCustomPresets(prev => prev.filter(preset => preset.id !== presetId));
+  };
+
+  const openEditModal = (preset) => {
+    setEditingPreset(preset);
+    setShowPresetModal(true);
+  };
+
+  const closeModal = () => {
+    setShowPresetModal(false);
+    setEditingPreset(null);
+  };
+
   const isWarning = timeLeft <= 60 && timeLeft > 0;
   const isCritical = timeLeft <= 10 && timeLeft > 0;
 
@@ -190,6 +251,10 @@ const Timer = () => {
           <Presets 
             onPresetSelect={handlePresetSelect}
             disabled={isRunning}
+            customPresets={customPresets}
+            onAddPreset={() => setShowPresetModal(true)}
+            onEditPreset={openEditModal}
+            onDeletePreset={handleDeleteCustomPreset}
           />
           
           <TimeInput
@@ -222,6 +287,12 @@ const Timer = () => {
         <source src="/sounds/completion.wav" type="audio/wav" />
       </audio>
 
+      <PresetModal
+        isOpen={showPresetModal}
+        onClose={closeModal}
+        onSave={editingPreset ? handleEditCustomPreset : handleAddCustomPreset}
+        editingPreset={editingPreset}
+      />
     </div>
   );
 };
