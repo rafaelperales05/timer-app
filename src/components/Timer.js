@@ -191,7 +191,11 @@ const Timer = () => {
   };
 
   const handleStart = () => {
-    if (timeLeft > 0) {
+    if (timeLeft > 0 || isCompleted) {
+      // If completed, reset to original time
+      if (isCompleted) {
+        setTimeLeft(time.hours * 3600 + time.minutes * 60 + time.seconds);
+      }
       setIsRunning(true);
       setIsPaused(false);
       setIsCompleted(false);
@@ -209,6 +213,7 @@ const Timer = () => {
   const handleStop = () => {
     setIsRunning(false);
     setIsPaused(false);
+    setIsCompleted(false);
     setTimeLeft(time.hours * 3600 + time.minutes * 60 + time.seconds);
   };
 
