@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #f5f5dc 0%, #e8f5e8 50%, #f0f8e8 100%);
-  padding: 20px;
+  padding: clamp(1.2rem, 4vw, 1.6rem);
   font-family: 'Nunito', sans-serif;
   position: relative;
   overflow-x: hidden;
@@ -28,9 +28,9 @@
 }
 
 /* Global responsive design */
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
   .App {
-    padding: 10px;
+    padding: clamp(0.6rem, 3vw, 1rem);
   }
 }
 

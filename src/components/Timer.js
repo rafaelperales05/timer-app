@@ -17,6 +17,7 @@ const Timer = () => {
   const [editingPreset, setEditingPreset] = useState(null);
   const intervalRef = useRef(null);
   const audioRef = useRef(null);
+  const heartPathRef = useRef(null);
 
   // Load saved settings from localStorage
   useEffect(() => {
@@ -94,8 +95,43 @@ const Timer = () => {
   }, [isRunning, isPaused]);
 
   const playCompletionSound = () => {
-    if (audioRef.current) {
-      audioRef.current.play().catch(err => console.log('Audio play failed:', err));
+    // Create a ringing sound using Web Audio API
+    try {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      
+      // Create a ringing pattern (3 rings)
+      const playRing = (startTime) => {
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.frequency.setValueAtTime(800, startTime);
+        oscillator.type = 'sine';
+        
+        // Ring pattern: fade in, hold, fade out
+        gainNode.gain.setValueAtTime(0, startTime);
+        gainNode.gain.linearRampToValueAtTime(0.3, startTime + 0.1);
+        gainNode.gain.linearRampToValueAtTime(0.3, startTime + 0.4);
+        gainNode.gain.linearRampToValueAtTime(0, startTime + 0.6);
+        
+        oscillator.start(startTime);
+        oscillator.stop(startTime + 0.6);
+      };
+      
+      // Play 3 rings with pauses
+      const currentTime = audioContext.currentTime;
+      playRing(currentTime);
+      playRing(currentTime + 0.8);
+      playRing(currentTime + 1.6);
+      
+    } catch (err) {
+      console.log('Web Audio API not supported:', err);
+      // Fallback to HTML5 audio
+      if (audioRef.current) {
+        audioRef.current.play().catch(e => console.log('Audio play failed:', e));
+      }
     }
     
     // Show notification if permission is granted
@@ -120,6 +156,21 @@ const Timer = () => {
     const totalTime = time.hours * 3600 + time.minutes * 60 + time.seconds;
     if (totalTime === 0) return 0;
     return ((totalTime - timeLeft) / totalTime) * 100;
+  };
+
+  const getHeartPathLength = () => {
+    // Get the actual path length from the SVG element
+    if (heartPathRef.current) {
+      return heartPathRef.current.getTotalLength();
+    }
+    // Fallback value if ref not available yet
+    return 400;
+  };
+
+  const getHeartProgressOffset = () => {
+    const pathLength = getHeartPathLength();
+    const progress = getProgressPercentage() / 100;
+    return pathLength * (1 - progress);
   };
 
   const handleTimeChange = (type, value) => {
@@ -219,22 +270,23 @@ const Timer = () => {
       </div>
 
       <div className="timer-display">
-        <div className="time-circle">
-          <svg className="progress-ring" width="200" height="200">
-            <circle
-              className="progress-ring-background"
-              cx="100"
-              cy="100"
-              r="85"
+        <div className="time-heart">
+          <svg className="progress-heart" viewBox="0 0 200 180">
+            {/* Heart background path */}
+            <path
+              className="progress-heart-background"
+              d="M100,160 C100,160 30,110 30,70 C30,40 50,20 75,20 C87,20 100,30 100,30 C100,30 113,20 125,20 C150,20 170,40 170,70 C170,110 100,160 100,160 Z"
+              fill="none"
             />
-            <circle
-              className="progress-ring-progress"
-              cx="100"
-              cy="100"
-              r="85"
+            {/* Heart progress path */}
+            <path
+              ref={heartPathRef}
+              className="progress-heart-progress"
+              d="M100,160 C100,160 30,110 30,70 C30,40 50,20 75,20 C87,20 100,30 100,30 C100,30 113,20 125,20 C150,20 170,40 170,70 C170,110 100,160 100,160 Z"
+              fill="none"
               style={{
-                strokeDasharray: `${2 * Math.PI * 85}`,
-                strokeDashoffset: `${2 * Math.PI * 85 * (1 - getProgressPercentage() / 100)}`
+                strokeDasharray: getHeartPathLength(),
+                strokeDashoffset: getHeartProgressOffset()
               }}
             />
           </svg>

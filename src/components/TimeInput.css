@@ -2,8 +2,8 @@
 .time-input {
   display: flex;
   justify-content: center;
-  gap: 15px;
-  margin: 25px 0;
+  gap: clamp(0.8rem, 3vw, 1rem);
+  margin: clamp(1.2rem, 4vw, 1.6rem) 0;
   flex-wrap: wrap;
 }
 
@@ -11,27 +11,27 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  min-width: 80px;
+  gap: 0.5rem;
+  min-width: clamp(4.5rem, 12vw, 5rem);
 }
 
 .input-group label {
-  font-size: 0.9rem;
+  font-size: clamp(0.8rem, 2.5vw, 0.9rem);
   font-weight: 600;
   color: #87A96B;
   text-align: center;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 0.3rem;
 }
 
 .input-group input {
-  width: 70px;
-  height: 50px;
-  border: 2px solid rgba(135, 169, 107, 0.3);
-  border-radius: 15px;
+  width: clamp(3.5rem, 10vw, 4.5rem);
+  height: clamp(2.8rem, 8vw, 3.2rem);
+  border: 0.125rem solid rgba(135, 169, 107, 0.3);
+  border-radius: clamp(0.8rem, 3vw, 1rem);
   text-align: center;
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 3vw, 1.2rem);
   font-weight: 600;
   font-family: 'Nunito', sans-serif;
   color: #333;
@@ -44,14 +44,14 @@
   border-color: #87A96B;
   background: rgba(255, 255, 255, 1);
   box-shadow: 
-    0 0 0 3px rgba(135, 169, 107, 0.1),
-    0 4px 12px rgba(135, 169, 107, 0.2);
-  transform: translateY(-2px);
+    0 0 0 0.2rem rgba(135, 169, 107, 0.1),
+    0 0.25rem 0.75rem rgba(135, 169, 107, 0.2);
+  transform: translateY(-0.125rem);
 }
 
 .input-group input:hover:not(:disabled) {
   border-color: rgba(135, 169, 107, 0.5);
-  transform: translateY(-1px);
+  transform: translateY(-0.06rem);
 }
 
 .input-group input:disabled {
@@ -71,40 +71,10 @@
   -moz-appearance: textfield;
 }
 
-/* Responsive design */
-@media (max-width: 480px) {
+/* Responsive design - using relative units */
+@media (max-width: 30rem) {
   .time-input {
-    gap: 10px;
-  }
-  
-  .input-group {
-    min-width: 70px;
-  }
-  
-  .input-group input {
-    width: 60px;
-    height: 45px;
-    font-size: 1.1rem;
-  }
-  
-  .input-group label {
-    font-size: 0.8rem;
-  }
-}
-
-@media (max-width: 320px) {
-  .time-input {
-    gap: 8px;
-    margin: 20px 0;
-  }
-  
-  .input-group {
-    min-width: 60px;
-  }
-  
-  .input-group input {
-    width: 55px;
-    height: 40px;
-    font-size: 1rem;
+    gap: clamp(0.5rem, 2vw, 0.7rem);
+    margin: clamp(1rem, 3vw, 1.25rem) 0;
   }
 }
